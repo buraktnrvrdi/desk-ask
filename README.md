@@ -2,7 +2,7 @@
 
 **Ask about anything you select on your Mac.** Press **⌥ ⇧ Space** to bring the selection into a floating assistant powered by your Codex, Claude Code, or Gemini CLI.
 
-[macOS releases](https://github.com/buraktnrvrdi/desk-ask/releases) · [Read in Turkish](README.tr.md)
+[Download for macOS](https://github.com/buraktnrvrdi/desk-ask/releases/download/v0.3.0/Desk-Ask-MVP.zip) (Apple Silicon · macOS 13+) · [Read in Turkish](README.tr.md)
 
 ![Illustrated walkthrough for selecting a terminal error, asking how to fix it, and copying the corrected command](docs/demo.gif)
 
