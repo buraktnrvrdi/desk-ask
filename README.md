@@ -2,7 +2,7 @@
 
 **Ask about anything you select on your Mac.** Press **⌥ ⇧ Space** to bring the selection into a floating assistant powered by your Codex, Claude Code, or Gemini CLI.
 
-[Download for macOS](https://github.com/buraktnrvrdi/desk-ask/releases/latest) (Apple Silicon · macOS 13+) · [Read in Turkish](README.tr.md)
+[Read in Turkish](README.tr.md)
 
 ![Illustrated walkthrough for selecting a terminal error, asking how to fix it, and copying the corrected command](docs/demo.gif)
 
@@ -14,25 +14,20 @@
 
 You can also type your own question, capture text from a screen region, open web links in answers, and copy code blocks. The interface is available in English and Turkish.
 
-## Get started
+## Install from Terminal
 
-You need macOS 13 or later and at least one supported CLI installed and signed in.
+Requires macOS 13+, Xcode Command Line Tools, and a signed-in Codex, Claude Code, or Gemini CLI. If you need the compiler tools, run `xcode-select --install` first.
 
-1. Open **Desk Ask.app** from the release archive, or build it with the commands below. The packaged app targets Apple Silicon.
-2. The first-run setup checks which CLIs are installed and whether Accessibility access is granted. Sign in to your chosen CLI in Terminal. Use **Try a sample question** to prefill a question and press **Send** when ready.
-3. Select text in another app, then press **Option + Shift + Space** or click the floating **?** button.
-4. Choose a provider, check the quoted text, and choose a quick action or type a question. Press **Esc** to hide the panel.
+```sh
+git clone https://github.com/buraktnrvrdi/desk-ask.git
+cd desk-ask
+sh install.sh
+~/.local/bin/desk-ask
+```
 
-Change the interface language or reopen Setup from the gear menu. To capture text from a screen region, choose **Capture screen text**. macOS may prompt for Screen Recording access.
+The installer builds locally and puts the macOS panel in `~/Applications`. If `~/.local/bin` is on your PATH, you can launch it with `desk-ask`. Quit Desk Ask before reinstalling. After an update, macOS may ask you to grant Accessibility access again.
 
-## Build from source
-
-With Xcode Command Line Tools installed, run these commands from the repository directory.
-
-    sh build.sh
-    open "build/Desk Ask.app"
-
-The build uses the Mac's native architecture and signs the app locally. The downloadable MVP is not notarized. If macOS blocks it, build from source.
+On first launch, check the CLI and Accessibility status in Setup. Select text in another app and press **Option + Shift + Space**. You can change language or reopen Setup from the gear menu.
 
 ## Data flow
 

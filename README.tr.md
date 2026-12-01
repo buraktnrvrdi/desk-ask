@@ -2,15 +2,28 @@
 
 Çalıştığın pencerenin üzerinde küçük bir soru düğmesi açar. Claude, Codex veya Gemini ile aynı ekranda konuş. Bu sürümde karakterin yerini sürüklenebilir bir soru işareti tutar.
 
-[macOS için indir](https://github.com/buraktnrvrdi/desk-ask/releases/latest) (Apple Silicon · macOS 13+) · [English README](README.md)
+[English README](README.md)
 
 ![Terminal hatasını seçme, hızlı soru sorma ve önerilen komutu kopyalama akışı](docs/demo.gif)
+
+## Terminal’den kurulum
+
+macOS 13+, Xcode Command Line Tools ve oturum açılmış bir Codex, Claude Code veya Gemini CLI gerekir. Derleme araçları eksikse önce `xcode-select --install` çalıştır.
+
+```sh
+git clone https://github.com/buraktnrvrdi/desk-ask.git
+cd desk-ask
+sh install.sh
+~/.local/bin/desk-ask
+```
+
+Kurucu uygulamayı Mac’inde derleyip `~/Applications` klasörüne yerleştirir. `~/.local/bin` PATH’teyse `desk-ask` komutu yeterli. Yeniden kurmadan önce Desk Ask’ı kapat. Güncellemeden sonra macOS Erişilebilirlik iznini yeniden isteyebilir.
 
 ## İlk kullanım
 
 İlk açılışta kurulum ekranı hangi CLI araçlarının bulunduğunu ve Erişilebilirlik izninin durumunu gösterir. Seçtiğin CLI’a Terminal’den giriş yap. **Örnek soru dene** bir soru taslağı hazırlar. Göndermek için **Gönder** düğmesine bas. Dişli menüsünden Türkçe ve İngilizce arasında geçebilir veya kurulum ekranını tekrar açabilirsin.
 
-1. Arşivdeki **Desk Ask.app** dosyasını Uygulamalar klasörüne taşı ve aç. Hazır uygulama Apple Silicon ve macOS 13 veya üzeri içindir.
+1. Terminal’den `~/.local/bin/desk-ask` ile uygulamayı aç.
 2. Bir metin seçip **Option + Shift + Space** tuşlarına bas. Yüzen **?** düğmesine tıklayarak da paneli açabilirsin. Düğmeyi sürüklediğinde yeni konumu kaydedilir.
 3. Seçimi almak için menü çubuğundaki konuşma balonundan **Seçili metin izni…** öğesini kullan. Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik altında Desk Ask'a izin ver. Seçim desteği kaynak uygulamanın erişilebilirlik arayüzüne bağlıdır. İzin olmadan da soru yazabilirsin.
 4. Açılır listeden hesabını kullandığın CLI'ı seç, görünen alıntıyı kontrol et, sorunu yaz ve Enter'a bas. **Esc** paneli küçültür. Sağlayıcı başına konuşma uygulama açık kaldığı sürece korunur. **Yeni sohbet** seçili konuşmayı temizler.
