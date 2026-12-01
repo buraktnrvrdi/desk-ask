@@ -1,0 +1,29 @@
+name: Publish Desk Ask v0.3.0
+on:
+  push:
+    paths:
+      - .github/workflows/desk-ask-release.yml
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify
+        run: |
+          sh build.sh
+          codesign --verify --strict "build/Desk Ask.app"
+          mkdir -p build/cache
+          xcrun swiftc -module-cache-path build/cache Provider.swift CodexConnection.swift AnswerContent.swift tests/main.swift -o build/provider-tests
+          ./build/provider-tests
+          ditto -c -k --keepParent "build/Desk Ask.app" "Desk-Ask-MVP.zip"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.3.0 >/dev/null 2>&1; then
+            exit 0
+          fi
+          gh release create v0.3.0 Desk-Ask-MVP.zip --target "$GITHUB_SHA" --title "Desk Ask v0.3.0" --notes "macOS 13+ floating assistant with quick questions, clickable links, and copyable code blocks. The app is ad hoc signed. Build from source if macOS blocks the download."
