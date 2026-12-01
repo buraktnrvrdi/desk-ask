@@ -2,7 +2,7 @@
 
 Çalıştığın pencerenin üzerinde küçük bir soru düğmesi açar. Claude, Codex veya Gemini ile aynı ekranda konuş. Bu sürümde karakterin yerini sürüklenebilir bir soru işareti tutar.
 
-[macOS sürümleri](https://github.com/buraktnrvrdi/desk-ask/releases) · [English README](README.md)
+[macOS için indir](https://github.com/buraktnrvrdi/desk-ask/releases/download/v0.3.0/Desk-Ask-MVP.zip) (Apple Silicon · macOS 13+) · [English README](README.md)
 
 ![Terminal hatasını seçme, hızlı soru sorma ve önerilen komutu kopyalama akışı](docs/demo.gif)
 
