@@ -105,3 +105,7 @@ let links = rendered.runs.compactMap { $0.link?.host }
 require(links == ["example.org","swift.org"],"Native Markdown and bare links, excluding code and local files")
 require(!String(rendered.characters).contains("](https"),"Hide Markdown destination syntax")
 print("PASS: selection suggestions, fenced code fidelity and clickable answers")
+
+require(Suggestion.forSelection("git: 'stauts' is not a git command.", language: .english) == [.cause, .fix], "Git error quick actions")
+require(Suggestion.forSelection("The desktop application can remember your preferences and restore them when you return.", language: .english) == [.summary, .explain], "No English-to-English translation suggestion")
+require(Suggestion.translate.label(in: .english) == "Translate into English", "English translation target")

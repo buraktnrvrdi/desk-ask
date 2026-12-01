@@ -2,7 +2,7 @@
 
 **Ask about anything you select on your Mac.** Press **⌥ ⇧ Space** to bring the selection into a floating assistant powered by your Codex, Claude Code, or Gemini CLI.
 
-[Download for macOS](https://github.com/buraktnrvrdi/desk-ask/releases/download/v0.3.0/Desk-Ask-MVP.zip) (Apple Silicon · macOS 13+) · [Read in Turkish](README.tr.md)
+[Download for macOS](https://github.com/buraktnrvrdi/desk-ask/releases/latest) (Apple Silicon · macOS 13+) · [Read in Turkish](README.tr.md)
 
 ![Illustrated walkthrough for selecting a terminal error, asking how to fix it, and copying the corrected command](docs/demo.gif)
 
@@ -12,18 +12,18 @@
 | A code snippet | Explain the code. Show an example. |
 | A paragraph | Summarize, explain, or translate it into Turkish. |
 
-You can also type your own question, capture text from a screen region, open web links in answers, and copy code blocks. The current app interface is in Turkish.
+You can also type your own question, capture text from a screen region, open web links in answers, and copy code blocks. The interface is available in English and Turkish.
 
 ## Get started
 
 You need macOS 13 or later and at least one supported CLI installed and signed in.
 
 1. Open **Desk Ask.app** from the release archive, or build it with the commands below. The packaged app targets Apple Silicon.
-2. Use the menu bar icon and choose **Seçili metin izni…** to allow Accessibility access for reading selections. You can also type a question directly.
+2. The first-run setup checks which CLIs are installed and whether Accessibility access is granted. Sign in to your chosen CLI in Terminal. Use **Try a sample question** to prefill a question and press **Send** when ready.
 3. Select text in another app, then press **Option + Shift + Space** or click the floating **?** button.
 4. Choose a provider, check the quoted text, and choose a quick action or type a question. Press **Esc** to hide the panel.
 
-To capture text from a screen region, choose **Alandan metin al**. macOS may prompt for Screen Recording access.
+Change the interface language or reopen Setup from the gear menu. To capture text from a screen region, choose **Capture screen text**. macOS may prompt for Screen Recording access.
 
 ## Build from source
 
@@ -50,6 +50,4 @@ Run the fixtures after changing a provider adapter or the answer renderer:
 
 ## Roadmap
 
-- English and Turkish interface options.
-- A first-run check for CLI sign-in and macOS permissions.
 - Editable quick actions for repeated tasks like reviewing diffs or explaining logs.

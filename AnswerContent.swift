@@ -4,10 +4,23 @@ import NaturalLanguage
 enum Suggestion: String {
     case cause = "Neden oldu?", fix = "Nasıl düzeltirim?", code = "Kodu açıkla"
     case example = "Örnekle anlat", translate = "Türkçeye çevir", summary = "Özetle", explain = "Açıkla"
-    static func forSelection(_ source: String) -> [Self] {
+    func label(in language: AppLanguage) -> String {
+        guard language == .english else { return rawValue }
+        switch self {
+        case .cause: return "What caused this?"
+        case .fix: return "How do I fix this?"
+        case .code: return "Explain the code"
+        case .example: return "Show an example"
+        case .translate: return "Translate into English"
+        case .summary: return "Summarize"
+        case .explain: return "Explain"
+        }
+    }
+
+    static func forSelection(_ source: String, language target: AppLanguage = .turkish) -> [Self] {
         let text = String(source.prefix(2500)).trimmingCharacters(in:.whitespacesAndNewlines)
         guard !text.isEmpty else {return []}
-        if text.range(of:#"(?im)(traceback \(most recent|command not found|permission denied|no such file or directory|fatal error|uncaught |exception in thread|stack overflow|segmentation fault|\b(?:HTTP|status(?: code)?)\s+[45]\d{2}\b|\b(?:[a-z]*error|exception|hata):|^npm (?:err!|error)\b|^error\[E\d+\])"#,options:.regularExpression) != nil {
+        if text.range(of:#"(?im)(^git: .+ is not a git command|traceback \(most recent|command not found|permission denied|no such file or directory|fatal error|uncaught |exception in thread|stack overflow|segmentation fault|\b(?:HTTP|status(?: code)?)\s+[45]\d{2}\b|\b(?:[a-z]*error|exception|hata):|^npm (?:err!|error)\b|^error\[E\d+\])"#,options:.regularExpression) != nil {
             return [.cause,.fix]
         }
         if text.range(of:#"(?m)^\s*(?:`{3}|(?:def|func|import|from|class|const|let|function|struct|SELECT|public|package)\s+[\w*{]|(?:if|for|while)\s*\()|=>\s*\{"#,options:.regularExpression) != nil {
@@ -15,7 +28,7 @@ enum Suggestion: String {
         }
         if text.split(whereSeparator: { $0.isWhitespace }).count >= 4,
            let language = NLLanguageRecognizer.dominantLanguage(for: text),
-           language != .turkish, language != .undetermined {
+           language != (target == .turkish ? .turkish : .english), language != .undetermined {
             return [.translate,.summary]
         }
         return [.summary,.explain]

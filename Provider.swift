@@ -1,5 +1,20 @@
 import Foundation
 
+enum AppLanguage: String, CaseIterable {
+    case english = "en", turkish = "tr"
+
+    static var system: Self {
+        Locale.preferredLanguages.first?.lowercased().split(separator: "-").first == "tr"
+            ? .turkish : .english
+    }
+
+    var label: String { self == .turkish ? "Türkçe" : "English" }
+
+    func text(_ english: String, _ turkish: String) -> String {
+        self == .turkish ? turkish : english
+    }
+}
+
 enum Engine: String, CaseIterable {
     case codex, claude, gemini
     var label: String { self == .claude ? "Claude" : rawValue.capitalized }
@@ -72,9 +87,9 @@ func promptFor(_ question: String, context: String, history: [Exchange]) -> Stri
 }
 
 // Independent per-request files keep large stderr and stdout from blocking each other.
-func query(_ engine: Engine, prompt: String, onUpdate: (String) -> Void = { _ in }) throws -> String {
+func query(_ engine: Engine, prompt: String, language: AppLanguage = .turkish, onUpdate: (String) -> Void = { _ in }) throws -> String {
     func error(_ s: String) -> NSError { NSError(domain:"DeskAsk",code:1,userInfo:[NSLocalizedDescriptionKey:s]) }
-    guard let url = engine.executable else { throw error("\(engine.label) CLI bulunamadı. Aracın kurulumunu ve Terminal oturumunu kontrol et.") }
+    guard let url = engine.executable else { throw error(language.text("\(engine.label) CLI not found. Check installation and sign-in in Terminal.", "\(engine.label) CLI bulunamadı. Aracın kurulumunu ve Terminal oturumunu kontrol et.")) }
     let fm = FileManager.default
     let dir = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     try fm.createDirectory(at:dir,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
@@ -110,15 +125,17 @@ func query(_ engine: Engine, prompt: String, onUpdate: (String) -> Void = { _ in
         if DispatchTime.now() >= deadline {
             p.terminate()
             if done.wait(timeout:.now()+3) == .timedOut && p.isRunning { kill(p.processIdentifier,SIGKILL) }
-            throw error("Yanıt süresi doldu. Tekrar deneyebilirsin.")
+            throw error(language.text("The request timed out. You can try again.", "Yanıt süresi doldu. Tekrar deneyebilirsin."))
         }
     }
     drain(final:true)
     guard p.terminationStatus == 0 else {
         let detail = (try? String(contentsOf:err,encoding:.utf8)) ?? ""
-        throw error("\(engine.label) isteği tamamlanamadı. " + String((detail.isEmpty ? "CLI çıkış kodu: \(p.terminationStatus)" : detail).suffix(800)))
+        let heading = language.text("\(engine.label) could not complete the request.", "\(engine.label) isteği tamamlanamadı.")
+        let exitCode = language.text("CLI exit code: \(p.terminationStatus)", "CLI çıkış kodu: \(p.terminationStatus)")
+        throw error(heading + " " + String((detail.isEmpty ? exitCode : detail).suffix(800)))
     }
     let answer = stream.text.trimmingCharacters(in:.whitespacesAndNewlines)
-    guard !answer.isEmpty else { throw error("CLI metin yanıtı döndürmedi.") }
+    guard !answer.isEmpty else { throw error(language.text("The CLI returned no text.", "CLI metin yanıtı döndürmedi.")) }
     return answer
 }

@@ -2,11 +2,13 @@
 
 Çalıştığın pencerenin üzerinde küçük bir soru düğmesi açar. Claude, Codex veya Gemini ile aynı ekranda konuş. Bu sürümde karakterin yerini sürüklenebilir bir soru işareti tutar.
 
-[macOS için indir](https://github.com/buraktnrvrdi/desk-ask/releases/download/v0.3.0/Desk-Ask-MVP.zip) (Apple Silicon · macOS 13+) · [English README](README.md)
+[macOS için indir](https://github.com/buraktnrvrdi/desk-ask/releases/latest) (Apple Silicon · macOS 13+) · [English README](README.md)
 
 ![Terminal hatasını seçme, hızlı soru sorma ve önerilen komutu kopyalama akışı](docs/demo.gif)
 
 ## İlk kullanım
+
+İlk açılışta kurulum ekranı hangi CLI araçlarının bulunduğunu ve Erişilebilirlik izninin durumunu gösterir. Seçtiğin CLI’a Terminal’den giriş yap. **Örnek soru dene** bir soru taslağı hazırlar. Göndermek için **Gönder** düğmesine bas. Dişli menüsünden Türkçe ve İngilizce arasında geçebilir veya kurulum ekranını tekrar açabilirsin.
 
 1. Arşivdeki **Desk Ask.app** dosyasını Uygulamalar klasörüne taşı ve aç. Hazır uygulama Apple Silicon ve macOS 13 veya üzeri içindir.
 2. Bir metin seçip **Option + Shift + Space** tuşlarına bas. Yüzen **?** düğmesine tıklayarak da paneli açabilirsin. Düğmeyi sürüklediğinde yeni konumu kaydedilir.

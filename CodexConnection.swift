@@ -12,6 +12,7 @@ private final class Transport {
     let input = Pipe(), output = Pipe()
     var buffer = Data()
     var serial = 0
+    var language: AppLanguage = .turkish
 
     init(executable: URL) throws {
         folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -25,7 +26,7 @@ private final class Transport {
         process.standardInput = input; process.standardOutput = output; process.standardError = FileHandle.nullDevice
         _ = fcntl(input.fileHandleForWriting.fileDescriptor,F_SETNOSIGPIPE,1)
         try process.run()
-        _ = try call("initialize",["clientInfo":["name":"desk_ask","version":"0.2.0"]],seconds:3)
+        _ = try call("initialize",["clientInfo":["name":"desk_ask","version":Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.4.0"]],seconds:3)
         try send(["method":"initialized"])
     }
     deinit {
@@ -54,10 +55,10 @@ private final class Transport {
             guard ready > 0 else { break }
             var bytes = [UInt8](repeating:0,count:16384)
             let count = bytes.withUnsafeMutableBytes { Darwin.read(fd,$0.baseAddress,$0.count) }
-            guard count > 0 else {throw connectionError("Codex bağlantısı kapandı.")}
+            guard count > 0 else {throw connectionError(language.text("The Codex connection closed.", "Codex bağlantısı kapandı."))}
             buffer.append(contentsOf:bytes.prefix(count))
         }
-        throw connectionError("Codex yanıt süresi doldu.")
+        throw connectionError(language.text("The Codex request timed out.", "Codex yanıt süresi doldu."))
     }
     func rejectRequest(_ row: Payload) throws {
         if let id = row["id"], row["method"] != nil {
@@ -95,15 +96,16 @@ final class CodexConnection {
         } catch { retryAfter = ProcessInfo.processInfo.systemUptime+30; throw error }
     }
     func prepare() {queue.async { _ = try? self.connect() }}
-    func answer(prompt:String,onUpdate:(String)->Void) throws -> String {
+    func answer(prompt:String,language: AppLanguage = .turkish,onUpdate:(String)->Void) throws -> String {
         try queue.sync {
             var submitted = false
             do {
                 let link = try connect()
+                link.language = language
                 let started = try link.call("thread/start",["ephemeral":true,"cwd":link.folder.path,
                     "sandbox":"read-only","approvalPolicy":"never"],seconds:5)
                 guard let thread = (started["thread"] as? Payload)?["id"] as? String else {
-                    throw connectionError("Codex sohbeti başlatılamadı.")
+                    throw connectionError(language.text("Could not start a Codex chat.", "Codex sohbeti başlatılamadı."))
                 }
                 // Once submitted the same user question must never be retried automatically.
                 submitted = true
@@ -116,7 +118,7 @@ final class CodexConnection {
                 while true {
                     let row = try link.next(until:deadline)
                     if row["id"] as? Int == request, let error = row["error"] as? Payload {
-                        throw connectionError(error["message"] as? String ?? "Codex isteği başarısız.")
+                        throw connectionError(error["message"] as? String ?? language.text("The Codex request failed.", "Codex isteği başarısız."))
                     }
                     try link.rejectRequest(row)
                     guard let args = row["params"] as? Payload, args["threadId"] as? String == thread else {continue}
@@ -132,10 +134,10 @@ final class CodexConnection {
                     case "turn/completed":
                         let turn = args["turn"] as? Payload
                         guard turn?["status"] as? String == "completed" else {
-                            throw connectionError((turn?["error"] as? Payload)?["message"] as? String ?? "Codex yanıtı kesildi.")
+                            throw connectionError((turn?["error"] as? Payload)?["message"] as? String ?? language.text("The Codex response was interrupted.", "Codex yanıtı kesildi."))
                         }
                         let answer = order.compactMap {items[$0]}.joined(separator:"\n\n")
-                        guard !answer.isEmpty else {throw connectionError("Codex metin yanıtı döndürmedi.")}
+                        guard !answer.isEmpty else {throw connectionError(language.text("Codex returned no text.", "Codex metin yanıtı döndürmedi."))}
                         link.serial += 1
                         try? link.send(["method":"thread/unsubscribe","id":link.serial,"params":["threadId":thread]])
                         return answer
@@ -150,7 +152,7 @@ final class CodexConnection {
             } catch {
                 transport = nil
                 if submitted {throw error}
-                return try query(.codex,prompt:prompt,onUpdate:onUpdate)
+                return try query(.codex,prompt:prompt,language:language,onUpdate:onUpdate)
             }
         }
     }
