@@ -4,7 +4,7 @@
 
 [English README](README.md)
 
-![Terminal hatasını seçme, hızlı soru sorma ve önerilen komutu kopyalama akışı](docs/demo.gif)
+![Desk Ask karakteri üç farklı pozda](docs/character.png)
 
 ## Terminal’den kurulum
 

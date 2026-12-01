@@ -4,7 +4,7 @@
 
 [Read in Turkish](README.tr.md)
 
-![Illustrated walkthrough for selecting a terminal error, asking how to fix it, and copying the corrected command](docs/demo.gif)
+![Desk Ask character in three poses](docs/character.png)
 
 | Select this | Ask in one click |
 | --- | --- |
