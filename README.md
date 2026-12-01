@@ -2,7 +2,9 @@
 
 **Ask about anything you select on your Mac.** Press **⌥ ⇧ Space** to bring the selection into a floating assistant powered by your Codex, Claude Code, or Gemini CLI.
 
-[Read in Turkish](README.tr.md)
+[macOS releases](https://github.com/buraktnrvrdi/desk-ask/releases) · [Read in Turkish](README.tr.md)
+
+![Illustrated walkthrough for selecting a terminal error, asking how to fix it, and copying the corrected command](docs/demo.gif)
 
 | Select this | Ask in one click |
 | --- | --- |
